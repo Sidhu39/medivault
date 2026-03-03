@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Login - CareDock</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container flex items-center justify-between">
+            <div class="brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>CareDock</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/demo" class="nav-link">Demo</a>
+                <a href="/blockchain" class="nav-link">Blockchain</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="login-page">
+        <div class="container">
+            <div class="login-card">
+                <div class="login-header">
+                    <i class="fas fa-user login-icon"></i>
+                    <h1>Patient Access</h1>
+                    <p>Access your medical records securely</p>
+                </div>
+
+                <form id="patientLoginForm" class="login-form">
+                    <div class="form-group">
+                        <label for="patientId">Patient ID</label>
+                        <select id="patientId" name="patientId" required>
+                            <option value="">Select your patient ID</option>
+                            <option value="PAT001">PAT001 - Sarah Johnson</option>
+                            <option value="PAT002">PAT002 - John Davis</option>
+                            <option value="PAT003">PAT003 - Emily Martinez</option>
+                            <option value="PAT004">PAT004 - Michael Brown</option>
+                            <option value="PAT005">PAT005 - Olivia Wilson</option>
+                            <option value="PAT006">PAT006 - David Lee</option>
+                            <option value="PAT007">PAT007 - Sophia Garcia</option>
+                            <option value="PAT008">PAT008 - James Anderson</option>
+                            <option value="PAT009">PAT009 - Isabella Thomas</option>
+                            <option value="PAT010">PAT010 - William Scott</option>
+                            <option value="PAT011">PAT011 - Mia Rodriguez</option>
+                            <option value="PAT012">PAT012 - Alexander Hernandez</option>
+                            <option value="PAT013">PAT013 - Charlotte Walker</option>
+                            <option value="PAT014">PAT014 - Benjamin Harris</option>
+                            <option value="PAT015">PAT015 - Evelyn Clark</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn--primary btn--lg btn--full">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Access My Records
+                    </button>
+                </form>
+
+                <div class="login-footer">
+                    <p>Don't have an account? <a href="#" id="contactAdminLink">Contact administrator</a></p>
+                    <p>Are you a patient? <a href="/patient/login">Patient Access</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('patientLoginForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const patientId = document.getElementById('patientId').value;
+
+            if (!patientId) {
+                alert('Please select your Patient ID');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        user_type: 'patient',
+                        user_id: patientId
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    window.location.href = '/patient/dashboard';
+                } else {
+                    alert(data.error || 'Login failed');
+                }
+            } catch (error) {
+                alert('Login failed. Please try again.');
+                console.error('Login error:', error);
+            }
+        });
+    </script>
+    <script>
+    document.getElementById('contactAdminLink').addEventListener('click', function(e) {
+        e.preventDefault();
+        window.location.href = "mailto:siddharth.ramkumar@gmail.com?subject=Account%20Assistance%20Request";
+    });
+    </script>
+
+</body>
+</html>

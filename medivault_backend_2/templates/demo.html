@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Demo - CareDock</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container flex items-center justify-between">
+            <div class="brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>CareDock</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/demo" class="nav-link active">Demo</a>
+                <a href="/blockchain" class="nav-link">Blockchain</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Demo Section -->
+    <section class="demo-section">
+        <div class="container">
+            <div class="demo-header">
+                <h1>Interactive Demo</h1>
+                <p>Experience the complete CareDock workflow</p>
+            </div>
+
+            <div class="demo-progress">
+                <div class="progress-steps">
+                    <div class="progress-step active" data-step="1">
+                        <div class="step-circle">1</div>
+                        <span>Create Record</span>
+                    </div>
+                    <div class="progress-step" data-step="2">
+                        <div class="step-circle">2</div>
+                        <span>Request Access</span>
+                    </div>
+                    <div class="progress-step" data-step="3">
+                        <div class="step-circle">3</div>
+                        <span>Patient Approval</span>
+                    </div>
+                    <div class="progress-step" data-step="4">
+                        <div class="step-circle">4</div>
+                        <span>Doctor Access</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="demo-content">
+                <div id="demoStep1" class="demo-step active">
+                    <h2>Step 1: Patient or Doctor Creates Record</h2>
+                    <div class="demo-mockup">
+                        <div class="mockup-creation">
+                            <div class="record-creation">
+                                <h3>Medical Record Creation</h3>
+                                <p><strong>Patients can:</strong> Add their own records and select attending doctor</p>
+                                <p><strong>Doctors can:</strong> Create records for approved patients</p>
+                                <div class="creation-options">
+                                    <div class="option-card">
+                                        <i class="fas fa-user"></i>
+                                        <span>Patient Self-Report</span>
+                                    </div>
+                                    <div class="option-card">
+                                        <i class="fas fa-user-md"></i>
+                                        <span>Doctor Documentation</span>
+                                    </div>
+                                </div>
+                                <div class="demo-actions">
+                                    <a href="/patient/login" class="btn btn--primary">Try as Patient</a>
+                                    <a href="/doctor/login" class="btn btn--secondary">Try as Doctor</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="demoStep2" class="demo-step">
+                    <h2>Step 2: Doctor Requests Access</h2>
+                    <div class="demo-mockup">
+                        <div class="mockup-request">
+                            <div class="request-form">
+                                <h3>Access Request</h3>
+                                <p><strong>Doctor:</strong> Dr. Michael Chen</p>
+                                <p><strong>Patient:</strong> Sarah Johnson</p>
+                                <p><strong>Purpose:</strong> Annual wellness review</p>
+                                <p><strong>Records Requested:</strong> All available records</p>
+                                <button class="btn btn--primary">Submit Request</button>
+                            </div>
+                            <div class="blockchain-log">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Request logged on blockchain: 0x2b3c4d...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="demoStep3" class="demo-step">
+                    <h2>Step 3: Patient Reviews and Approves</h2>
+                    <div class="demo-mockup">
+                        <div class="mockup-consent">
+                            <div class="consent-popup">
+                                <h3>Access Request Review</h3>
+                                <div class="doctor-info">
+                                    <p><strong>Dr. Michael Chen</strong></p>
+                                    <p>Internal Medicine - City General Hospital</p>
+                                    <p>MD, Board Certified Internal Medicine</p>
+                                </div>
+                                <p><strong>Purpose:</strong> Annual wellness review</p>
+                                <div class="consent-actions">
+                                    <button class="btn btn--success">Approve Access</button>
+                                    <button class="btn btn--danger">Deny Access</button>
+                                </div>
+                            </div>
+                            <div class="blockchain-log">
+                                <i class="fas fa-shield-alt"></i>
+                                <span>Consent logged on blockchain: 0x3c4d5e...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="demoStep4" class="demo-step">
+                    <h2>Step 4: Doctor Accesses Records</h2>
+                    <div class="demo-mockup">
+                        <div class="mockup-access">
+                            <div class="record-access">
+                                <h3>Patient Records Access</h3>
+                                <div class="access-info">
+                                    <p><strong>Patient:</strong> Sarah Johnson</p>
+                                    <p><strong>Records Available:</strong> 2 medical records</p>
+                                    <p><strong>Can Create New:</strong> Yes (after approval)</p>
+                                </div>
+                                <div class="records-preview">
+                                    <div class="record-item">
+                                        <h4>Annual Physical Exam 2024</h4>
+                                        <p>Physical Exam - Dr. Michael Chen</p>
+                                    </div>
+                                    <div class="record-item">
+                                        <h4>Blood Test Results</h4>
+                                        <p>Lab Results - Dr. Emily Rodriguez</p>
+                                    </div>
+                                </div>
+                                <div class="blockchain-log">
+                                    <i class="fas fa-shield-alt"></i>
+                                    <span>Access logged on blockchain: 0x4d5e6f...</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="demo-controls">
+                <button id="prevStepBtn" class="btn btn--outline" disabled>
+                    <i class="fas fa-chevron-left"></i>
+                    Previous
+                </button>
+                <button id="nextStepBtn" class="btn btn--primary">
+                    Next
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <button id="resetDemoBtn" class="btn btn--secondary">
+                    <i class="fas fa-redo"></i>
+                    Reset Demo
+                </button>
+            </div>
+
+            <div class="demo-footer">
+                <div class="demo-cta">
+                    <h3>Ready to try CareDock?</h3>
+                    <div class="cta-actions">
+                        <a href="/patient/login" class="btn btn--primary btn--lg">
+                            <i class="fas fa-user"></i>
+                            Patient Access
+                        </a>
+                        <a href="/doctor/login" class="btn btn--secondary btn--lg">
+                            <i class="fas fa-user-md"></i>
+                            Doctor Access
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/demo.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blockchain Explorer - CareDock</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container flex items-center justify-between">
+            <div class="brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>CareDock</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/demo" class="nav-link">Demo</a>
+                <a href="/blockchain" class="nav-link active">Blockchain</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blockchain Section -->
+    <section class="blockchain-section">
+        <div class="container">
+            <div class="blockchain-header">
+                <h1>Blockchain Transaction Log</h1>
+                <p>Immutable record of all healthcare data interactions</p>
+            </div>
+
+            <div class="blockchain-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalTransactions">0</div>
+                    <div class="stat-label">Total Transactions</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="currentBlock">0</div>
+                    <div class="stat-label">Current Block</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="activeUsers">3</div>
+                    <div class="stat-label">Active Users</div>
+                </div>
+            </div>
+
+            <div class="blockchain-visualization">
+                <h2>Blockchain Visualization</h2>
+                <div class="blockchain-chain" id="blockchainChain">
+                    <!-- Blockchain blocks will be populated here -->
+                </div>
+            </div>
+
+            <div class="transaction-log">
+                <h2>Recent Transactions</h2>
+                <div class="transaction-filters">
+                    <select id="transactionTypeFilter">
+                        <option value="">All Transaction Types</option>
+                        <option value="PATIENT_RECORD_CREATION">Patient Record Creation</option>
+                        <option value="DOCTOR_RECORD_CREATION">Doctor Record Creation</option>
+                        <option value="ACCESS_REQUEST">Access Request</option>
+                        <option value="CONSENT_APPROVED">Consent Approved</option>
+                        <option value="CONSENT_DENIED">Consent Denied</option>
+                        <option value="RECORD_ACCESS">Record Access</option>
+                    </select>
+                    <button id="refreshBtn" class="btn btn--primary">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                </div>
+                <div id="transactionsList" class="transactions-list">
+                    <!-- Transactions will be populated here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="{{ url_for('static', filename='js/blockchain.js') }}"></script>
+</body>
+</html>

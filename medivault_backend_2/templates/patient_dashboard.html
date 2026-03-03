@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - CareDock</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container flex items-center justify-between">
+            <div class="brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>CareDock</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/demo" class="nav-link">Demo</a>
+                <a href="/blockchain" class="nav-link">Blockchain</a>
+                <div class="user-info">
+                    <span id="userName">Loading...</span>
+                    <a href="/logout" class="btn btn--sm btn--outline">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Patient Dashboard -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Patient Dashboard</h1>
+                <p id="patientName">Welcome back!</p>
+            </div>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalRecords">0</div>
+                    <div class="stat-label">Medical Records</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="pendingRequests">0</div>
+                    <div class="stat-label">Pending Requests</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="approvedAccess">0</div>
+                    <div class="stat-label">Approved Access</div>
+                </div>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>My Medical Records</h2>
+                        <button id="addRecordBtn" class="btn btn--primary">
+                            <i class="fas fa-plus"></i>
+                            Add New Record
+                        </button>
+                    </div>
+                    <div id="recordsList" class="records-list">
+                        <!-- Records will be populated here -->
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <div class="section-header">
+                        <h2>Access Requests</h2>
+                        <div class="info-badge">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Control who can access your medical records</span>
+                        </div>
+                    </div>
+                    <div id="accessRequestsList" class="access-requests-list">
+                        <!-- Access requests will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Add Record Modal -->
+    <div id="addRecordModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Medical Record</h3>
+                <button class="modal-close" id="closeAddRecordModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="addRecordForm" class="record-form">
+                <div class="form-group">
+                    <label for="recordTitle">Record Title *</label>
+                    <input type="text" id="recordTitle" required placeholder="e.g., Annual Physical Exam 2024">
+                    <div class="error-message" id="titleError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="examinationType">Medical Examination Type *</label>
+                    <select id="examinationType" required>
+                        <option value="">Select examination type</option>
+                        <option value="Physical Exam">Physical Exam</option>
+                        <option value="Lab Results">Lab Results</option>
+                        <option value="Specialist Visit">Specialist Visit</option>
+                        <option value="Surgery Report">Surgery Report</option>
+                        <option value="Imaging Study">Imaging Study</option>
+                        <option value="Vaccination Record">Vaccination Record</option>
+                        <option value="Emergency Visit">Emergency Visit</option>
+                        <option value="Follow-up Visit">Follow-up Visit</option>
+                        <option value="Diagnostic Test">Diagnostic Test</option>
+                        <option value="Therapy Session">Therapy Session</option>
+                        <option value="Preventive Care">Preventive Care</option>
+                        <option value="Mental Health Assessment">Mental Health Assessment</option>
+                    </select>
+                    <div class="error-message" id="typeError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="attendingDoctor">Attending Doctor *</label>
+                    <select id="attendingDoctor" required>
+                        <option value="">Select attending doctor</option>
+                        <!-- Doctors will be populated here -->
+                    </select>
+                    <div class="error-message" id="doctorError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="examDate">Date of Check-up *</label>
+                    <input type="date" id="examDate" required>
+                    <div class="error-message" id="dateError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="supportingDocs">Add Your Supporting Documents</label>
+                    <div class="file-upload-area" id="fileUploadArea">
+                        <div class="upload-content">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drag and drop files here or <span class="upload-link">browse</span></p>
+                            <p class="upload-hint">Supports PDF, JPG, PNG, DOC, DOCX (Max 10MB per file)</p>
+                        </div>
+                        <input type="file" id="fileInput" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" hidden>
+                    </div>
+                    <div id="fileList" class="file-list"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="recordDescription">Description</label>
+                    <textarea id="recordDescription" rows="4" placeholder="Provide details about your medical examination, symptoms, treatments, or any relevant information..."></textarea>
+                    <div class="character-count">
+                        <span id="charCount">0</span>/1000 characters
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn--outline" id="clearFormBtn">Clear Form</button>
+                    <button type="submit" class="btn btn--primary">
+                        <i class="fas fa-save"></i>
+                        Save Record
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Consent Modal -->
+    <div id="consentModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Access Request Review</h3>
+                <button class="modal-close" id="closeConsentModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="consent-details" id="consentDetails">
+                <!-- Consent details will be populated here -->
+            </div>
+            <div class="consent-actions">
+                <button id="approveBtn" class="btn btn--success">
+                    <i class="fas fa-check"></i>
+                    Approve Access
+                </button>
+                <button id="denyBtn" class="btn btn--danger">
+                    <i class="fas fa-times"></i>
+                    Deny Access
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="successToast" class="toast hidden">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/patient_dashboard.js') }}"></script>
+</body>
+</html>

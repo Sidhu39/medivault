@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Records - CareDock</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container flex items-center justify-between">
+            <div class="brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>CareDock</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/demo" class="nav-link">Demo</a>
+                <a href="/blockchain" class="nav-link">Blockchain</a>
+                <div class="user-info">
+                    <span id="userName">Loading...</span>
+                    <a href="/logout" class="btn btn--sm btn--outline">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Patient Records View -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="records-header">
+                <a href="/doctor/dashboard" class="btn btn--outline">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Dashboard
+                </a>
+                <h1>Patient Medical Records</h1>
+            </div>
+
+            <div id="patientInfo" class="patient-info-card">
+                <!-- Patient information will be populated here -->
+            </div>
+
+            <div class="records-actions">
+                <button id="createRecordBtn" class="btn btn--primary btn--lg">
+                    <i class="fas fa-plus"></i>
+                    Create New Medical Record
+                </button>
+            </div>
+
+            <div id="patientRecordsList" class="patient-records-section">
+                <!-- Patient records will be populated here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Create Record Modal -->
+    <div id="createRecordModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Medical Record</h3>
+                <button class="modal-close" id="closeCreateRecordModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="createRecordForm" class="record-form">
+                <input type="hidden" id="currentPatientId" value="{{ patient_id }}">
+
+                <div class="form-group">
+                    <label for="doctorRecordTitle">Record Title *</label>
+                    <input type="text" id="doctorRecordTitle" required placeholder="e.g., Follow-up Consultation">
+                </div>
+
+                <div class="form-group">
+                    <label for="doctorExaminationType">Medical Examination Type *</label>
+                    <select id="doctorExaminationType" required>
+                        <option value="">Select examination type</option>
+                        <option value="Physical Exam">Physical Exam</option>
+                        <option value="Lab Results">Lab Results</option>
+                        <option value="Specialist Visit">Specialist Visit</option>
+                        <option value="Surgery Report">Surgery Report</option>
+                        <option value="Imaging Study">Imaging Study</option>
+                        <option value="Vaccination Record">Vaccination Record</option>
+                        <option value="Emergency Visit">Emergency Visit</option>
+                        <option value="Follow-up Visit">Follow-up Visit</option>
+                        <option value="Diagnostic Test">Diagnostic Test</option>
+                        <option value="Therapy Session">Therapy Session</option>
+                        <option value="Preventive Care">Preventive Care</option>
+                        <option value="Mental Health Assessment">Mental Health Assessment</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="doctorExamDate">Date of Examination *</label>
+                    <input type="date" id="doctorExamDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="doctorRecordDescription">Medical Notes and Observations *</label>
+                    <textarea id="doctorRecordDescription" rows="6" required placeholder="Provide detailed medical notes, observations, diagnosis, treatment plan, and recommendations..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn--outline" id="clearDoctorFormBtn">Clear Form</button>
+                    <button type="submit" class="btn btn--primary">
+                        <i class="fas fa-save"></i>
+                        Create Record
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/doctor_patient_view.js') }}"></script>
+</body>
+</html>

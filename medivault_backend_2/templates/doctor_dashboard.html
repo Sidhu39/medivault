@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - CareDock</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container flex items-center justify-between">
+            <div class="brand">
+                <i class="fas fa-shield-alt"></i>
+                <span>CareDock</span>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/demo" class="nav-link">Demo</a>
+                <a href="/blockchain" class="nav-link">Blockchain</a>
+                <div class="user-info">
+                    <span id="userName">Loading...</span>
+                    <a href="/logout" class="btn btn--sm btn--outline">Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Doctor Dashboard -->
+    <section class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Doctor Dashboard</h1>
+                <p id="doctorName">Welcome back!</p>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="section-card">
+                    <h2>Patient Search</h2>
+                    <div class="search-form">
+                        <input type="text" id="patientSearch" placeholder="Search patients by name or ID">
+                        <button id="searchBtn" class="btn btn--primary">
+                            <i class="fas fa-search"></i>
+                            Search
+                        </button>
+                    </div>
+                    <div id="patientSearchResults" class="search-results">
+                        <!-- Search results will be populated here -->
+                    </div>
+                </div>
+
+                <div class="section-card">
+                    <h2>Approved Patient Access</h2>
+                    <div class="info-badge">
+                        <i class="fas fa-user-md"></i>
+                        <span>Patients who have granted you access to their medical records</span>
+                    </div>
+                    <div id="approvedAccessList" class="approved-access-list">
+                        <!-- Approved access will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Create Record Modal -->
+    <div id="createRecordModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Medical Record</h3>
+                <button class="modal-close" id="closeCreateRecordModal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="createRecordForm" class="record-form">
+                <div class="form-group">
+                    <label for="patientSelect">Patient *</label>
+                    <select id="patientSelect" required>
+                        <option value="">Select patient</option>
+                        <!-- Patients will be populated here -->
+                    </select>
+                    <div class="error-message" id="patientError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="doctorRecordTitle">Record Title *</label>
+                    <input type="text" id="doctorRecordTitle" required placeholder="e.g., Follow-up Consultation">
+                    <div class="error-message" id="doctorTitleError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="doctorExaminationType">Medical Examination Type *</label>
+                    <select id="doctorExaminationType" required>
+                        <option value="">Select examination type</option>
+                        <option value="Physical Exam">Physical Exam</option>
+                        <option value="Lab Results">Lab Results</option>
+                        <option value="Specialist Visit">Specialist Visit</option>
+                        <option value="Surgery Report">Surgery Report</option>
+                        <option value="Imaging Study">Imaging Study</option>
+                        <option value="Vaccination Record">Vaccination Record</option>
+                        <option value="Emergency Visit">Emergency Visit</option>
+                        <option value="Follow-up Visit">Follow-up Visit</option>
+                        <option value="Diagnostic Test">Diagnostic Test</option>
+                        <option value="Therapy Session">Therapy Session</option>
+                        <option value="Preventive Care">Preventive Care</option>
+                        <option value="Mental Health Assessment">Mental Health Assessment</option>
+                    </select>
+                    <div class="error-message" id="doctorTypeError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="doctorExamDate">Date of Examination *</label>
+                    <input type="date" id="doctorExamDate" required>
+                    <div class="error-message" id="doctorDateError"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="doctorSupportingDocs">Supporting Documents</label>
+                    <div class="file-upload-area" id="doctorFileUploadArea">
+                        <div class="upload-content">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Drag and drop files here or <span class="upload-link">browse</span></p>
+                            <p class="upload-hint">Supports PDF, JPG, PNG, DOC, DOCX (Max 10MB per file)</p>
+                        </div>
+                        <input type="file" id="doctorFileInput" multiple accept=".pdf,.jpg,.jpeg,.png,.doc,.docx" hidden>
+                    </div>
+                    <div id="doctorFileList" class="file-list"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="doctorRecordDescription">Medical Notes and Observations *</label>
+                    <textarea id="doctorRecordDescription" rows="6" required placeholder="Provide detailed medical notes, observations, diagnosis, treatment plan, and recommendations..."></textarea>
+                    <div class="character-count">
+                        <span id="doctorCharCount">0</span>/2000 characters
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn--outline" id="clearDoctorFormBtn">Clear Form</button>
+                    <button type="submit" class="btn btn--primary">
+                        <i class="fas fa-save"></i>
+                        Create Record
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="successToast" class="toast hidden">
+        <div class="toast-content">
+            <i class="fas fa-check-circle"></i>
+            <span id="toastMessage"></span>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/doctor_dashboard.js') }}"></script>
+</body>
+</html>
